@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Password Generator · luca.hindelang</title>
+    <meta name="description" content="Sichere Passwörter und Passphrasen direkt im Browser erzeugen – kryptografischer Zufall, nichts wird gespeichert oder gesendet." />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="https://www.lucahindelang.com/" title="Zu lucahindelang.com">
+        <span class="brand-mark">***</span>
+        <span>Password <b>Generator</b></span>
+      </a>
+      <span class="local-badge" title="Erzeugung erfolgt ausschließlich lokal im Browser">● 100 % lokal</span>
+    </header>
+
+    <main class="wrap">
+      <div class="mode" role="tablist" aria-label="Modus">
+        <button role="tab" class="mode-btn active" data-mode="password" aria-selected="true" type="button">Passwort</button>
+        <button role="tab" class="mode-btn" data-mode="passphrase" aria-selected="false" type="button">Passphrase</button>
+      </div>
+
+      <section class="result" aria-live="polite">
+        <output id="output" class="output" aria-label="Erzeugtes Passwort"></output>
+        <div class="result-actions">
+          <button id="regenBtn" class="icon-btn" type="button" title="Neu erzeugen (Leertaste)" aria-label="Neu erzeugen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
+          </button>
+          <button id="copyBtn" class="copy-btn" type="button">Kopieren</button>
+        </div>
+      </section>
+
+      <section class="strength" aria-label="Stärke">
+        <div class="meter"><span id="meterBar"></span></div>
+        <div class="strength-info">
+          <strong id="strengthLabel">–</strong>
+          <span id="entropyLabel">–</span>
+        </div>
+        <p id="crackLabel" class="crack">–</p>
+      </section>
+
+      <!-- Passwort-Optionen -->
+      <section class="options" id="passwordOptions">
+        <div class="slider-row">
+          <label for="length">Länge</label>
+          <input id="length" type="range" min="8" max="64" value="20" />
+          <input id="lengthNum" class="num" type="number" min="8" max="64" value="20" aria-label="Länge als Zahl" />
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="upper" checked /><span>Großbuchstaben <code>A–Z</code></span></label>
+          <label class="check"><input type="checkbox" id="lower" checked /><span>Kleinbuchstaben <code>a–z</code></span></label>
+          <label class="check"><input type="checkbox" id="digits" checked /><span>Zahlen <code>0–9</code></span></label>
+          <label class="check"><input type="checkbox" id="symbols" checked /><span>Sonderzeichen <code>!#$%…</code></span></label>
+          <label class="check"><input type="checkbox" id="noSimilar" /><span>Ähnliche Zeichen vermeiden <code>l 1 I O 0</code></span></label>
+        </div>
+      </section>
+
+      <!-- Passphrase-Optionen -->
+      <section class="options" id="passphraseOptions" hidden>
+        <div class="slider-row">
+          <label for="words">Wörter</label>
+          <input id="words" type="range" min="3" max="10" value="7" />
+          <input id="wordsNum" class="num" type="number" min="3" max="10" value="7" aria-label="Anzahl Wörter als Zahl" />
+        </div>
+        <div class="checks">
+          <label class="check select"><span>Trennzeichen</span>
+            <select id="separator">
+              <option value="-">Bindestrich  -</option>
+              <option value=".">Punkt  .</option>
+              <option value="_">Unterstrich  _</option>
+              <option value=" ">Leerzeichen</option>
+              <option value="">keins</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="capitalize" checked /><span>Wörter großschreiben</span></label>
+          <label class="check"><input type="checkbox" id="addNumber" checked /><span>Zahl anhängen</span></label>
+        </div>
+      </section>
+
+      <p class="note">
+        Erzeugt mit <code>crypto.getRandomValues()</code> – dem kryptografisch sicheren Zufall deines Browsers.
+        Nichts wird gespeichert oder übertragen. Tipp: Nutze für jedes Konto ein eigenes Passwort und einen Passwort-Manager.
+      </p>
+    </main>
+
+    <footer class="foot">
+      <a href="https://www.lucahindelang.com/">lucahindelang.com</a>
+      <a href="https://github.com/lucahindelang/password-generator">Code auf GitHub</a>
+    </footer>
+
+    <script src="words.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
